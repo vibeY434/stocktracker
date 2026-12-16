@@ -11,8 +11,10 @@ import {
 // Markets liegt seit 16.12.2026 vollständig hinter dem w3yh Private Gate:
 // Seiten, Assets und /api/* nur mit gültiger Sitzung. Frei bleibt nur der
 // Einstieg, über den das Gate den Einmal-Code übergibt.
+// Läuft auf allen Pfaden; die einzige Ausnahme ist der exakte Gate-Einstieg
+// weiter unten (kein Präfix-Ausschluss im Matcher).
 export const config = {
-  matcher: ['/((?!api/auth/gate).*)'],
+  matcher: ['/:path*'],
 };
 
 const NO_STORE = 'private, no-store, max-age=0';

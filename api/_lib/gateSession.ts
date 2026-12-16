@@ -10,7 +10,10 @@
 // also in Node-Funktionen und in der Routing Middleware gleich.
 
 export const SESSION_COOKIE = '__Host-markets_session';
-export const SESSION_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
+// Kurz gehalten: Ohne Markets-Sitzung leitet die Middleware automatisch über
+// das Gate (dessen Sitzung lange hält) zurück. So endet ein entzogener Zugang
+// spätestens nach einem Tag.
+export const SESSION_MAX_AGE_SECONDS = 24 * 60 * 60;
 export const HANDOFF_AUDIENCE = 'stocktracker';
 export const REDEEM_SECRET_ENV = 'W3YH_PRIVATE_HANDOFF_STOCKTRACKER_REDEEM_SECRET';
 
@@ -229,6 +232,10 @@ export function buildGateUrl(gateOrigin: string, nextPath: string): string {
 
 export function buildSessionCookie(token: string): string {
   return `${SESSION_COOKIE}=${token}; Path=/; Max-Age=${SESSION_MAX_AGE_SECONDS}; HttpOnly; Secure; SameSite=Lax`;
+}
+
+export function buildLogoutCookie(): string {
+  return `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
 }
 
 export function isRedeemedIdentity(

@@ -51,6 +51,11 @@ describe('Markets-Middleware', () => {
     expect(response.status).toBe(302);
   });
 
+  it('sperrt Pfade, die nur mit dem Gate-Einstieg beginnen', async () => {
+    const response = await middleware(new Request('https://stocktracker.w3yh.xyz/api/auth/gatex'));
+    expect(response.status).toBe(401);
+  });
+
   it('lässt den Gate-Einstieg selbst durch', async () => {
     const response = await middleware(
       new Request('https://stocktracker.w3yh.xyz/api/auth/gate', { method: 'POST' }),

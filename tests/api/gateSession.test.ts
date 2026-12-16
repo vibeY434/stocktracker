@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildGateUrl,
+  buildLogoutCookie,
   buildSessionCookie,
   createSessionToken,
   getGateOrigin,
@@ -31,7 +32,7 @@ describe('Markets-Sitzung hinter dem Private Gate', () => {
     const tampered = `${version}.${payload}A.${signature}`;
     expect(await verifySessionToken(tampered, SECRET, NOW + 60)).toBeNull();
     expect(await verifySessionToken(`${version}.${payload}.`, SECRET, NOW + 60)).toBeNull();
-    expect(await verifySessionToken(token, SECRET, NOW + 31 * 24 * 60 * 60)).toBeNull();
+    expect(await verifySessionToken(token, SECRET, NOW + 25 * 60 * 60)).toBeNull();
   });
 
   it('ist ohne oder mit zu kurzem Secret geschlossen', async () => {
@@ -53,6 +54,7 @@ describe('Markets-Sitzung hinter dem Private Gate', () => {
     expect(cookie).toContain('Path=/');
     expect(cookie).not.toMatch(/Domain=/i);
     expect(SESSION_COOKIE.startsWith('__Host-')).toBe(true);
+    expect(buildLogoutCookie()).toContain('Max-Age=0');
   });
 
   it('lässt als Rücksprung nur eigene Pfade außerhalb von /api zu', () => {
